@@ -2,98 +2,30 @@
 
 **Learn through conversation. Understand through logic.**
 
-[Português brasileiro](README.pt-BR.md) · [Agent Skill](skills/feynman-to-english/SKILL.md) · [Privacy](PRIVACY.md)
+An English tutor for Brazilian Portuguese speakers, built around natural conversation, contextual correction, Feynman-inspired self-explanation, retrieval practice and spaced review. American English is the initial target.
 
-An open-source, model-agnostic English tutor for natural conversations with AI. It combines contextual correction, logical language analysis, Feynman-inspired self-explanation, retrieval practice and portable learning progress. The initial language pair is Brazilian Portuguese and American English. No account, backend or API key is required by this project; your AI provider may charge for access.
+After enabling the plugin, say **Vamos estudar inglês** or **Let's study English**. The tutor asks one natural question and adapts to your responses. Ask **Me explica a lógica** to explore a structure or **Conversa livre** to prioritize dialogue. You can pause or end the lesson whenever you want.
 
-## How it works
+For continuity, ask **Exportar progresso**, save the complete JSON privately, and provide it when returning. The skill's schema and blank template describe the portable checkpoint. Keep checkpoints outside this plugin and the public repository. The project has no backend, analytics or automatic synchronization. Your AI provider applies its own privacy policies to conversations and uploads. See [Privacy](PRIVACY.md).
 
-Talk about anything you enjoy. The tutor responds to meaning, corrects relevant mistakes, briefly explains why, asks you to try again, checks understanding when useful, then returns to the conversation. Correct sentences do not trigger unnecessary lectures. Grammar is a tool, not the whole lesson. Reading, listening, speaking and writing are balanced across sessions, with audio-dependent feedback only where audio can actually be assessed.
+Audio assessment depends on actual audio access and model capabilities. Without audio, the tutor cannot evaluate pronunciation or listening performance. File saving depends on the environment's capabilities and your permission; otherwise, save the exported JSON yourself. CEFR estimates are provisional, not certifications. The combined teaching approach has not been experimentally validated. Installation and behavioral evaluation in Claude remain pending; packaging checks do not establish teaching quality.
 
-**Learner:** Yesterday I go to the gym and work on my project.
+Creator: **Michael Mascarenhas**. [Creator's GitHub](https://github.com/Michaelmascarenhas90) · [Project and source](https://github.com/Michaelmascarenhas90/feynman-to-english) · [Support](https://github.com/Michaelmascarenhas90/feynman-to-english/issues).
 
-**Tutor:** Consegui entender o que você quis dizer, mas seria melhor falar “Yesterday I **went** to the gym and **worked** on my project.” Como estamos falando de ontem, usamos o Simple Past. *Go* é irregular; *work* recebe *-ed*. Tenta repetir a frase.
+Licensed under [MIT](LICENSE). No affiliation with Richard Feynman, his estate or any AI provider.
 
-**Learner:** Yesterday I went to the gym and worked on my project.
+## Português brasileiro
 
-**Tutor:** Perfect! Do you understand why we made those changes?
+**Aprenda conversando. Compreenda através da lógica.**
 
-**Learner:** Yes, because I'm talking about the past.
+Tutor de inglês para falantes de português brasileiro, baseado em conversação natural, correção contextualizada, autoexplicação inspirada em Feynman, recuperação ativa e revisão espaçada. O alvo inicial é o inglês americano.
 
-**Tutor:** Exactly! What kind of project are you working on?
+Depois de habilitar o plugin, diga **Vamos estudar inglês**. O tutor começa com uma pergunta natural e se adapta às suas respostas. Peça **Me explica a lógica** para explorar uma estrutura ou **Conversa livre** para priorizar o diálogo. Você pode pausar ou encerrar a aula quando quiser.
 
-The teaching approach includes structural analysis, self-explanation, spaced review and independent application. CEFR estimates are provisional, not certifications. The combined methodology has not yet been experimentally validated.
+Para continuar depois, peça **Exportar progresso**, salve o JSON completo em local privado e forneça-o na próxima sessão. O schema e o template vazio da skill definem o checkpoint portátil. Guarde seu progresso fora do plugin e do repositório público. O projeto não possui backend, telemetria nem sincronização automática. O provedor de IA aplica suas próprias políticas à conversa e aos arquivos enviados. Consulte [Privacidade](PRIVACY.md).
 
-## Quick start (any chat that accepts instructions)
+A avaliação de áudio depende de acesso real ao áudio e das capacidades do modelo. Sem áudio, o tutor não pode avaliar pronúncia ou desempenho de escuta. A gravação de arquivos depende das capacidades do ambiente e da sua autorização; caso contrário, salve o JSON exportado manualmente. Estimativas CEFR são provisórias, não certificações. A eficácia pedagógica do conjunto ainda não foi validada experimentalmente. Instalação e avaliação comportamental na Claude continuam pendentes; verificações do pacote não comprovam qualidade de ensino.
 
-1. Download or clone this repository. Open `skills/feynman-to-english/`.
-2. Attach `SKILL.md`, `assets/progress.schema.json`, `assets/progress.template.json` and `references/persistence.md`, or paste their contents into your AI's instructions if uploads are unavailable.
-3. Say: **Use the supplied skill as tutoring instructions. Vamos estudar inglês.**
-4. To continue later, ask for **Exportar progresso**, save the full returned JSON as `progress.json` privately, and attach it with the same skill in the next chat.
+Criador: **Michael Mascarenhas**. [GitHub do criador](https://github.com/Michaelmascarenhas90) · [Projeto e código-fonte](https://github.com/Michaelmascarenhas90/feynman-to-english) · [Suporte](https://github.com/Michaelmascarenhas90/feynman-to-english/issues).
 
-## Native installation
-
-Copy the complete `skills/feynman-to-english` folder, including its assets and reference. Cloning this repository alone does not install the skill.
-
-| Surface | Documented installation route |
-|---|---|
-| Claude | ZIP containing the `feynman-to-english/` folder; import in custom skills with code execution enabled |
-| Claude Code | Copy into `.claude/skills/feynman-to-english/`; invoke `/feynman-to-english` |
-| Codex | Copy into `.agents/skills/feynman-to-english/`; explicitly mention `$feynman-to-english` |
-| ChatGPT | Native skill upload where available for the account/workspace; otherwise attach the resources and request tutoring explicitly |
-| Gemini CLI | Copy into `.gemini/skills/feynman-to-english/` or install the local skill directory with `gemini skills install` |
-| Gemini Chat | Personal accounts are transitioning from Gems to skills; check the available import/creation interface in your account before adapting this package |
-| Antigravity | Copy into `.agents/skills/feynman-to-english/` in the workspace |
-
-**Verification status:** metadata, schema and Python tests are checked locally and by CI. No end-to-end installation, tutoring, voice or cross-provider transfer evaluation has been completed for these surfaces. The table describes vendor documentation, not tested compatibility. Account, workspace settings and product versions may limit availability. Attaching instructions is a fallback, not native skill activation. File persistence and audio assessment require actual capabilities and authorization in the chosen environment.
-
-A single provider-neutral skill is technically feasible. The main remaining work is behavioral evaluation, not six separate tutoring implementations. Keep the canonical instructions here, test the [manual cases](tests/conversation.md) on each surface, and record the harness/model/version/date and observed results before claiming support. Public GitHub availability does not automatically list the skill in any marketplace. A portable skills-only plugin manifest is included for ChatGPT/Codex distribution; the public directory submission is still pending.
-
-Official sources reviewed on 2026-12-16: [Agent Skills specification](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [Codex skills and distribution](https://learn.chatgpt.com/docs/build-skills), [ChatGPT availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [Antigravity](https://antigravity.google/docs/skills/), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Gemini transition to skills](https://support.google.com/gemini/answer/18560919?hl=en).
-
-## ChatGPT / Codex plugin ZIP
-
-After installing the development requirements, run `python scripts/build_plugin.py`. This creates `dist/feynman-to-english-chatgpt-0.1.0.zip` and its SHA-256 checksum. The ZIP contains root `plugin.json`, the unchanged canonical skill, icon, license and documentation. Only explicitly listed files are packaged; no learner progress, Python environment or development scripts are included.
-
-Use this ZIP for the OpenAI Plugins upload, not GitHub's source-code ZIP. Local schema/package tests do not establish installation or tutoring compatibility. The public listing requires developer verification, successful portal checks and approval. See the bilingual [packaging and submission guide](docs/openai-plugin.md).
-
-## Claude directory plugin
-
-Submit the dedicated folder [`plugins/feynman-to-english`](plugins/feynman-to-english) to the Claude directory, using that exact plugin path in the developer portal. The repository root contains development files outside the submission bundle. The folder includes a Claude manifest and 512px PNG listing icon. Its skill resources are generated from the canonical root `skills/` and checked for consistency in CI. See the [Claude submission guide](docs/claude-plugin.md) for source fields and validation commands. Directory approval and behavioral testing remain pending.
-
-## Take your progress with you
-
-Copy `assets/progress.template.json` to a private `progress.json` (or let the tutor generate the first checkpoint). The schema records preferences, skill estimates, concepts, recurring errors, vocabulary and due reviews. Unknown levels remain null. A repeated correction is not independent mastery.
-
-At session end, ask for `Exportar progresso` or `Export progress`. Save the complete JSON; keep the previous copy as a backup. To move from Claude to ChatGPT, Gemini or a local model, attach the same skill resources and your latest checkpoint. Ask the tutor to resume from it. No automatic sync is promised. If a harness can write to an authorized private path, it may update the file according to the persistence protocol; otherwise export manually.
-
-Validate locally with Python 3.11+: `python -m pip install -r requirements-dev.txt` then `python scripts/validate.py /path/to/progress.json`. The same script without arguments validates the shipped template and skill metadata.
-
-## Commands
-
-| Request | Behavior |
-|---|---|
-| Vamos estudar inglês / Let's study English | Start or resume naturally |
-| Conversa livre | Prioritize dialogue |
-| Me explica a lógica | Explain the structure |
-| Quero praticar listening | Listening if audio is available |
-| Como estou evoluindo? | Evidence-based summary |
-| Exportar progresso | Portable checkpoint |
-| Encerrar aula | End the session |
-
-## Development and contribution
-
-Run `python -m unittest discover -s tests -v` after installing dev requirements. See [behavioral evals](tests/conversation.md) for manual cross-model evaluation. Contributions should preserve natural conversation, portability and privacy. See [CONTRIBUTING](CONTRIBUTING.md).
-
-## Research foundations
-
-- [Nation (2007), The Four Strands](https://doi.org/10.2167/illt039.0).
-- [Dunlosky et al. (2013), Effective Learning Techniques](https://doi.org/10.1177/1529100612453266).
-- [Lyster & Saito (2010), Oral Feedback in Classroom SLA](https://doi.org/10.1017/S0272263109990520).
-- [Council of Europe, CEFR](https://www.coe.int/en/web/common-european-framework-reference-languages).
-
-Feynman-inspired self-explanation and the conversational style are design choices; these references do not establish the effectiveness of this particular product.
-
-## License
-
-MIT; see [LICENSE](LICENSE). No affiliation with Richard Feynman, his estate or any AI provider. Initial release candidate: 0.1.0. Not submitted to provider marketplaces.
+Licença [MIT](LICENSE). Sem vínculo com Richard Feynman, seus representantes ou fornecedores de IA.
