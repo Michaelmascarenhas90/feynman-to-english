@@ -6,4 +6,6 @@
 - Versioned progress schema, blank template and portable persistence protocol.
 - Bilingual documentation, local validation, CI and manual evaluation cases.
 - Strict date-time validation, checkpoint integrity tests and platform feasibility guidance.
-- Marketplace packages and cross-model execution tests remain pending.
+- Portable skills-only plugin manifest, icon and reproducible allowlisted ZIP builder for OpenAI distribution.
+- Dedicated community Claude plugin folder with native manifest, 512px PNG and source consistency checks.
+- Directory approval and cross-model execution tests remain pending.

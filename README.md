@@ -42,14 +42,24 @@ Copy the complete `skills/feynman-to-english` folder, including its assets and r
 | Codex | Copy into `.agents/skills/feynman-to-english/`; explicitly mention `$feynman-to-english` |
 | ChatGPT | Native skill upload where available for the account/workspace; otherwise attach the resources and request tutoring explicitly |
 | Gemini CLI | Copy into `.gemini/skills/feynman-to-english/` or install the local skill directory with `gemini skills install` |
-| Gemini Chat | Adapt as a custom Gem: use the skill body as instructions and add supporting files as knowledge, or use attachments in chat |
+| Gemini Chat | Personal accounts are transitioning from Gems to skills; check the available import/creation interface in your account before adapting this package |
 | Antigravity | Copy into `.agents/skills/feynman-to-english/` in the workspace |
 
 **Verification status:** metadata, schema and Python tests are checked locally and by CI. No end-to-end installation, tutoring, voice or cross-provider transfer evaluation has been completed for these surfaces. The table describes vendor documentation, not tested compatibility. Account, workspace settings and product versions may limit availability. Attaching instructions is a fallback, not native skill activation. File persistence and audio assessment require actual capabilities and authorization in the chosen environment.
 
-A single provider-neutral skill is technically feasible. The main remaining work is behavioral evaluation, not six separate tutoring implementations. Keep the canonical instructions here, test the [manual cases](tests/conversation.md) on each surface, and record the harness/model/version/date and observed results before claiming support. Public GitHub availability does not automatically list the skill in any marketplace. A future OpenAI directory distribution may require a plugin wrapper; no provider-specific wrapper is shipped in this initial version.
+A single provider-neutral skill is technically feasible. The main remaining work is behavioral evaluation, not six separate tutoring implementations. Keep the canonical instructions here, test the [manual cases](tests/conversation.md) on each surface, and record the harness/model/version/date and observed results before claiming support. Public GitHub availability does not automatically list the skill in any marketplace. A portable skills-only plugin manifest is included for ChatGPT/Codex distribution; the public directory submission is still pending.
 
-Official sources reviewed on 2026-12-16: [Agent Skills specification](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [Codex skills and distribution](https://learn.chatgpt.com/docs/build-skills), [ChatGPT availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [Antigravity](https://antigravity.google/docs/skills/), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Gemini Gems](https://support.google.com/gemini/answer/15146780?hl=en).
+Official sources reviewed on 2026-12-16: [Agent Skills specification](https://agentskills.io/specification), [Claude Code](https://code.claude.com/docs/en/skills), [Claude custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), [Codex skills and distribution](https://learn.chatgpt.com/docs/build-skills), [ChatGPT availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [Antigravity](https://antigravity.google/docs/skills/), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Gemini transition to skills](https://support.google.com/gemini/answer/18560919?hl=en).
+
+## ChatGPT / Codex plugin ZIP
+
+After installing the development requirements, run `python scripts/build_plugin.py`. This creates `dist/feynman-to-english-chatgpt-0.1.0.zip` and its SHA-256 checksum. The ZIP contains root `plugin.json`, the unchanged canonical skill, icon, license and documentation. Only explicitly listed files are packaged; no learner progress, Python environment or development scripts are included.
+
+Use this ZIP for the OpenAI Plugins upload, not GitHub's source-code ZIP. Local schema/package tests do not establish installation or tutoring compatibility. The public listing requires developer verification, successful portal checks and approval. See the bilingual [packaging and submission guide](docs/openai-plugin.md).
+
+## Claude directory plugin
+
+Submit the dedicated folder [`plugins/feynman-to-english`](plugins/feynman-to-english) to the Claude directory, using that exact plugin path in the developer portal. The repository root contains development files outside the submission bundle. The folder includes a Claude manifest and 512px PNG listing icon. Its skill resources are generated from the canonical root `skills/` and checked for consistency in CI. See the [Claude submission guide](docs/claude-plugin.md) for source fields and validation commands. Directory approval and behavioral testing remain pending.
 
 ## Take your progress with you
 

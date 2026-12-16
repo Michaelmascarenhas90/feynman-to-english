@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Feynman to English">
+  <rect width="256" height="256" rx="56" fill="#12314A"/>
+  <path d="M54 62h148v106H112l-38 28v-28H54Z" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M88 142V88h34M88 113h27" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M141 115h30m-12-12 12 12-12 12" fill="none" stroke="#58E0C2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

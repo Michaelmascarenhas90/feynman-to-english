@@ -42,14 +42,24 @@ Copie a pasta inteira `skills/feynman-to-english`, incluindo assets e referênci
 | Codex | Copiar para `.agents/skills/feynman-to-english/`; mencionar `$feynman-to-english` explicitamente |
 | ChatGPT | Upload nativo de skill quando disponível na conta/workspace; caso contrário, anexar os recursos e solicitar o tutor explicitamente |
 | Gemini CLI | Copiar para `.gemini/skills/feynman-to-english/` ou instalar a pasta local da skill com `gemini skills install` |
-| Gemini Chat | Adaptar como Gem personalizado: usar o corpo da skill como instruções e adicionar os arquivos de apoio ao conhecimento; alternativamente, anexar no chat |
+| Gemini Chat | Contas pessoais estão na transição de Gems para skills; conferir a interface de importação/criação disponível na conta antes de adaptar este pacote |
 | Antigravity | Copiar para `.agents/skills/feynman-to-english/` no workspace |
 
 **Status de verificação:** metadados, schema e testes Python são verificados localmente e no CI. Nenhuma avaliação completa de instalação, tutoria, voz ou transferência entre provedores foi concluída nesses ambientes. A tabela descreve a documentação dos fornecedores, não compatibilidade testada. Conta, configurações do workspace e versão do produto podem restringir a disponibilidade. Anexar instruções é uma alternativa, não ativação nativa da skill. Persistência de arquivos e avaliação de áudio exigem capacidades reais e autorização no ambiente escolhido.
 
-É tecnicamente viável manter uma skill independente de fornecedor. O principal trabalho restante é avaliar seu comportamento, sem criar seis implementações do tutor. Preserve as instruções canônicas aqui, execute os [casos manuais](tests/conversation.md) em cada ambiente e registre harness/modelo/versão/data e resultados observados antes de declarar suporte. Estar no GitHub público não inclui a skill automaticamente em lojas. Uma futura distribuição no diretório da OpenAI pode exigir um pacote de plugin; esta versão inicial não inclui pacotes específicos por fornecedor.
+É tecnicamente viável manter uma skill independente de fornecedor. O principal trabalho restante é avaliar seu comportamento, sem criar seis implementações do tutor. Preserve as instruções canônicas aqui, execute os [casos manuais](tests/conversation.md) em cada ambiente e registre harness/modelo/versão/data e resultados observados antes de declarar suporte. Estar no GitHub público não inclui a skill automaticamente em lojas. Um manifesto portátil de plugin contendo somente a skill está incluído para distribuição no ChatGPT/Codex; a submissão ao diretório público continua pendente.
 
 Consulte as [fontes oficiais revisadas em 16/12/2026](README.md#native-installation).
+
+## ZIP de plugin para ChatGPT / Codex
+
+Após instalar os requisitos de desenvolvimento, execute `python scripts/build_plugin.py`. Isso gera `dist/feynman-to-english-chatgpt-0.1.0.zip` e seu checksum SHA-256. O ZIP contém `plugin.json` na raiz, a skill canônica sem alterações, ícone, licença e documentação. Somente arquivos explicitamente listados são incluídos; progresso de alunos, ambiente Python e scripts de desenvolvimento ficam de fora.
+
+Use esse ZIP para upload no portal de Plugins da OpenAI, em vez do ZIP de código-fonte do GitHub. Testes locais do schema e do pacote não comprovam compatibilidade de instalação ou tutoria. A listagem pública exige verificação do desenvolvedor, verificações do portal e aprovação. Consulte o [guia bilíngue de empacotamento e submissão](docs/openai-plugin.md).
+
+## Plugin para o diretório Claude
+
+Submeta a pasta exclusiva [`plugins/feynman-to-english`](plugins/feynman-to-english), usando esse caminho exato no campo de pasta do portal. A raiz contém arquivos de desenvolvimento que ficam fora do pacote submetido. A pasta inclui manifesto da Claude e ícone PNG de 512px. Os recursos da skill são gerados a partir da fonte canônica em `skills/` na raiz e conferidos no CI. Consulte o [guia de submissão à Claude](docs/claude-plugin.md) para os campos de origem e comandos de validação. Aprovação no diretório e testes comportamentais continuam pendentes.
 
 ## Como preservar e transferir o progresso
 

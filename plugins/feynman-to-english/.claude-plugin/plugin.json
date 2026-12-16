@@ -1,0 +1,26 @@
+{
+  "name": "feynman-to-english",
+  "displayName": "Feynman to English",
+  "version": "0.1.0",
+  "description": "Practice English through natural conversation, contextual correction and portable progress. Creator: Michael Mascarenhas. GitHub: https://github.com/Michaelmascarenhas90",
+  "author": {
+    "name": "Michael Mascarenhas",
+    "url": "https://github.com/Michaelmascarenhas90"
+  },
+  "homepage": "https://github.com/Michaelmascarenhas90/feynman-to-english",
+  "repository": "https://github.com/Michaelmascarenhas90/feynman-to-english",
+  "license": "MIT",
+  "keywords": [
+    "english",
+    "language-learning",
+    "conversation",
+    "feynman",
+    "retrieval-practice",
+    "spaced-review",
+    "portuguese"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/Michaelmascarenhas90/feynman-to-english/tree/main/plugins/feynman-to-english",
+  "supportUrl": "https://github.com/Michaelmascarenhas90/feynman-to-english/issues",
+  "privacyPolicyUrl": "https://github.com/Michaelmascarenhas90/feynman-to-english/blob/main/PRIVACY.md"
+}
