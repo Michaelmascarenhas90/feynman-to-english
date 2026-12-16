@@ -1,0 +1,4 @@
+jsonschema>=4.23,<5
+PyYAML>=6.0.2,<7
+# Required for jsonschema to enforce the date-time format.
+rfc3339-validator>=0.1.4,<0.2
